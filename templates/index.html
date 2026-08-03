@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Festival Custom Timetable & Archiving App</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Pretendard:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- html2canvas Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-guitar"></i>
+                <h1>ROCK FEST <span>TIMETABLE</span></h1>
+            </div>
+            <p class="subtitle">AI 자동 추출 스마트폰 커스텀 잠금화면 & 공연 사진 아카이빙 플랫폼</p>
+        </header>
+
+        <!-- Mode Selector / Page Navigation Tabs -->
+        <nav class="mode-navigation">
+            <button id="nav-mode-timetable" class="nav-tab active" type="button">
+                <i class="fa-solid fa-mobile-screen-button"></i> 모바일 잠금화면 타임테이블 제작
+            </button>
+            <button id="nav-mode-archive" class="nav-tab" type="button">
+                <i class="fa-solid fa-photo-film"></i> 공연 사진/동영상 자동 아카이빙
+            </button>
+        </nav>
+
+        <!-- ================= PAGE 1: TIMETABLE GENERATOR ================= -->
+        <div id="page-timetable" class="page-content">
+            <!-- Step 1: Timetable Upload Section -->
+            <section class="card-section">
+                <div class="section-title">
+                    <span class="step-num">01</span>
+                    <h2>공식 타임테이블 Upload (AI 분석)</h2>
+                </div>
+                <form id="timetable-upload-form" class="upload-box">
+                    <input type="file" id="timetable-file-input" accept="image/*" class="file-input" style="display: none;">
+                    
+                    <label for="timetable-file-input" class="dropzone" id="timetable-dropzone">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p class="dropzone-text">페스티벌 공식 타임테이블 이미지(1:1 / 3:4)를 드래그하거나 클릭하여 선택하세요</p>
+                        <span class="file-spec">지원 확장자: PNG, JPG, JPEG (최대 16MB)</span>
+                    </label>
+
+                    <div id="file-info" class="file-info hidden">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-file-image" style="color: var(--primary); font-size: 1.4rem;"></i>
+                            <span id="selected-filename" style="font-weight: 700; color: #111;">선택된 파일명.png</span>
+                        </div>
+                        <button type="button" id="btn-reset-file" class="btn-icon" title="파일 취소"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+
+                    <button type="button" id="btn-analyze" class="btn btn-primary" disabled>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Gemini AI 타임테이블 자동 추출하기
+                    </button>
+                </form>
+
+                <div id="loading-spinner" class="loading-container hidden">
+                    <div class="spinner"></div>
+                    <p>Gemini AI (Vision Multimodal)가 타임테이블에서 아티스트, 무대, 시작/종료 시간 및 무대 색상을 분석하는 중입니다...</p>
+                </div>
+                <div id="error-message" class="alert alert-error hidden"></div>
+            </section>
+
+            <!-- Step 2: Lineup Selection Section -->
+            <section id="lineup-section" class="card-section hidden">
+                <div class="section-title">
+                    <span class="step-num">02</span>
+                    <h2>내 라인업 선택하기</h2>
+                </div>
+                <p class="section-desc">안심영역(상단 1/4 시계, 하단 1/9 하단바) 제외 한 화면 내에 표시 가능한 최대 10개까지 아티스트를 선택할 수 있습니다.</p>
+                
+                <div class="filter-bar">
+                    <button id="btn-select-all" class="btn btn-sm btn-secondary" type="button"><i class="fa-solid fa-check-double"></i> 최대 10개선택</button>
+                    <button id="btn-deselect-all" class="btn btn-sm btn-secondary" type="button"><i class="fa-solid fa-xmark"></i> 전체 해제</button>
+                    <div class="selected-count">선택됨: <span id="count-num">0</span> / 10개</div>
+                </div>
+
+                <div id="lineup-grid" class="lineup-grid">
+                    <!-- JavaScript가 라인업 항목을 카드 형태로 생성합니다 -->
+                </div>
+            </section>
+
+            <!-- Step 3: Lockscreen Preview & Save Section -->
+            <section id="preview-section" class="card-section hidden">
+                <div class="section-title">
+                    <span class="step-num">03</span>
+                    <h2>모바일 잠금화면 커스텀 타임테이블</h2>
+                </div>
+                <p class="section-desc">상단 1/4 시계영역과 하단 1/9 하단바 영역은 깔끔하게 비워진 상태로 렌더링됩니다.</p>
+
+                <!-- Color Theme Selector (Gray instead of Black) -->
+                <div class="theme-selector-bar">
+                    <span class="theme-label"><i class="fa-solid fa-palette"></i> 테마 선택:</span>
+                    <div class="theme-options">
+                        <button type="button" class="theme-btn active" data-theme="pink">
+                            <span class="theme-dot" style="background: #FF2E93;"></span> 💖 핑크
+                        </button>
+                        <button type="button" class="theme-btn" data-theme="gray">
+                            <span class="theme-dot" style="background: #4B5563;"></span> 🩶 회색
+                        </button>
+                        <button type="button" class="theme-btn" data-theme="green">
+                            <span class="theme-dot" style="background: #10B981;"></span> 💚 그린
+                        </button>
+                        <button type="button" class="theme-btn" data-theme="blue">
+                            <span class="theme-dot" style="background: #06B6D4;"></span> 💙 블루
+                        </button>
+                        <button type="button" class="theme-btn" data-theme="yellow">
+                            <span class="theme-dot" style="background: #EAB308;"></span> 💛 옐로우
+                        </button>
+                        <button type="button" class="theme-btn" data-theme="white">
+                            <span class="theme-dot" style="background: #FFFFFF; border: 1px solid #CCC;"></span> 🤍 화이트
+                        </button>
+                        <button type="button" class="theme-btn" data-theme="rainbow">
+                            <span class="theme-dot" style="background: linear-gradient(135deg, #FF2E93, #10B981, #06B6D4);"></span> 🌈 알록달록
+                        </button>
+                    </div>
+                </div>
+
+                <div class="preview-wrapper">
+                    <!-- Smartphone Container (19.5:9 ratio = 360px x 780px) -->
+                    <div id="lockscreen-canvas" class="phone-frame theme-pink">
+                        <!-- Upper Safe Zone (1/4 area = 195px, Completely Clean) -->
+                        <div class="safe-zone-clock"></div>
+
+                        <!-- Timetable Content Area (Middle Area) -->
+                        <div class="timetable-content">
+                            <div id="preview-timeline" class="preview-timeline">
+                                <!-- 선택된 라인업 카드가 렌더링됩니다 -->
+                            </div>
+                        </div>
+
+                        <!-- Bottom Safe Zone (1/9 area = 86.6px, Completely Clean) -->
+                        <div class="safe-zone-bottom">
+                            <div class="phone-footer">
+                                <span>MY FESTIVAL ARCHIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" id="btn-download-png" class="btn btn-success btn-lg">
+                        <i class="fa-solid fa-download"></i> 잠금화면 PNG 다운로드 (html2canvas)
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 2: MEDIA ARCHIVING ================= -->
+        <div id="page-archive" class="page-content hidden">
+            <section class="card-section">
+                <div class="section-title">
+                    <span class="step-num">02</span>
+                    <h2>공연 사진 & 동영상 아티스트별 자동 아카이빙</h2>
+                </div>
+                <p class="section-desc">페스티벌 현장에서 폰으로 촬영한 사진/동영상을 드롭하면, 촬영 시간(file.lastModified)과 타임테이블 공연 시간(시작~종료)을 자동으로 매칭하여 아티스트별로 아카이빙합니다.</p>
+
+                <div class="upload-box">
+                    <input type="file" id="media-files-input" accept="image/*,video/*" multiple class="file-input" style="display: none;">
+                    <label for="media-files-input" class="dropzone" id="media-dropzone">
+                        <i class="fa-solid fa-photo-film"></i>
+                        <p class="dropzone-text">페스티벌 현장 사진/동영상 파일들을 한 번에 여러 개 드래그하거나 선택하세요</p>
+                        <span class="file-spec">사진 (JPG, PNG) 및 동영상 (MP4, MOV) 여러 파일 지원</span>
+                    </label>
+                </div>
+
+                <div id="media-process-status" class="status-msg hidden"></div>
+
+                <!-- Archiving Gallery Container -->
+                <div id="gallery-container" class="gallery-container">
+                    <!-- 아티스트별 아카이브 앨범 카드가 생성됩니다 -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- App JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

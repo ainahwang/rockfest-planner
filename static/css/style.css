@@ -1,0 +1,700 @@
+/* ==========================================================================
+   Rock Festival Custom Timetable & Photo Archiving App Design System
+   White Monotone Theme
+   ========================================================================== */
+
+:root {
+    --bg-main: #F8F9FA;
+    --bg-card: #FFFFFF;
+    --border-color: #E5E7EB;
+    
+    /* Stage Colors */
+    --stage-yellow: #EAB308;
+    --stage-green: #10B981;
+    --stage-blue: #06B6D4;
+    
+    --primary: #E11D48;
+    --primary-glow: rgba(225, 29, 72, 0.2);
+    --secondary: #2563EB;
+    
+    --text-bright: #111827;
+    --text-muted: #4B5563;
+    --text-dim: #9CA3AF;
+    
+    --font-head: 'Outfit', sans-serif;
+    --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-bright);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+.app-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Header & Logo */
+.app-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.logo i {
+    font-size: 2.2rem;
+    color: var(--primary);
+}
+
+.logo h1 {
+    font-family: var(--font-head);
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #111827;
+}
+
+.logo h1 span {
+    color: var(--primary);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Navigation Tabs (Monotone White Design) */
+.mode-navigation {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    background: #E5E7EB;
+    padding: 6px;
+    border-radius: var(--radius-md);
+}
+
+.nav-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #4B5563;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.nav-tab:hover {
+    color: #111827;
+}
+
+.nav-tab.active {
+    color: #111827;
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Card Sections */
+.card-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-card);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.step-num {
+    background: #111827;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+}
+
+.section-title h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.section-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+/* Dropzone */
+.dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #D1D5DB;
+    border-radius: var(--radius-md);
+    padding: 40px 20px;
+    cursor: pointer;
+    transition: var(--transition);
+    background: #F9FAFB;
+}
+
+.dropzone:hover, .dropzone.dragover {
+    border-color: var(--primary);
+    background: #FFF1F2;
+}
+
+.dropzone i {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.dropzone-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-align: center;
+    color: #111827;
+}
+
+.file-spec {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F3F4F6;
+    border: 1px solid var(--border-color);
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    margin: 18px 0;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 15px;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed !important;
+}
+
+.btn-primary {
+    background: #111827;
+    color: white;
+}
+
+.btn-primary:not(:disabled):hover {
+    background: #1F2937;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #F3F4F6;
+    color: #374151;
+    border: 1px solid #D1D5DB;
+}
+
+.btn-secondary:hover {
+    background: #E5E7EB;
+}
+
+.btn-success {
+    background: var(--primary);
+    color: #FFF;
+    font-weight: 800;
+}
+
+.btn-success:hover {
+    background: #BE123C;
+}
+
+.btn-sm {
+    width: auto;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    font-size: 1.1rem;
+    padding: 16px 30px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.btn-icon:hover {
+    color: #EF4444;
+}
+
+/* Loading & Messages */
+.loading-container {
+    text-align: center;
+    padding: 30px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #E5E7EB;
+    border-left-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.alert {
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background: #FEF2F2;
+    border: 1px solid #FCA5A5;
+    color: #991B1B;
+}
+
+/* Lineup Selection Section */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    background: #F3F4F6;
+    padding: 10px 15px;
+    border-radius: var(--radius-sm);
+}
+
+.selected-count {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #111827;
+}
+
+.lineup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 15px;
+}
+
+.artist-card {
+    background: #FFFFFF;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+}
+
+.artist-card.selected {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.artist-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.stage-badge {
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: #000;
+}
+
+.check-icon {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+}
+
+.artist-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: #111827;
+}
+
+.time-slot {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Theme Selector */
+.theme-selector-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    background: #F3F4F6;
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.theme-label {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #111827;
+    white-space: nowrap;
+}
+
+.theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: #FFFFFF;
+    color: #374151;
+    border: 1px solid #D1D5DB;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.theme-btn:hover {
+    border-color: #111827;
+}
+
+.theme-btn.active {
+    color: #FFFFFF;
+    background: #111827;
+    border-color: #111827;
+}
+
+.theme-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   Smartphone Lockscreen Canvas (19.5:9 ratio = 360px x 780px)
+   ========================================================================== */
+
+.preview-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.phone-frame {
+    width: 360px;
+    height: 780px;
+    border: none;
+    border-radius: 0px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    transition: var(--transition);
+}
+
+/* Requirement 1: Upper Clock Safe Zone = 1/4th of 780px (195px, completely empty) */
+.safe-zone-clock {
+    height: calc(780px / 4);
+    width: 100%;
+    background: transparent;
+    border-bottom: none;
+    flex-shrink: 0;
+}
+
+/* Requirement 2: Bottom Safe Zone = 1/9th of 780px (86.6px, completely empty of artists) */
+.safe-zone-bottom {
+    height: calc(780px / 9);
+    width: 100%;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.timetable-content {
+    flex: 1;
+    padding: 10px 20px 0px 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.preview-timeline {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: hidden;
+}
+
+.preview-item {
+    border-radius: 4px 8px 8px 4px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.preview-item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-artist {
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.preview-stage {
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.preview-time {
+    font-family: var(--font-head);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.phone-footer {
+    text-align: center;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+}
+
+/* ==========================================================================
+   THEME STYLES (Pink, Gray, Green, Blue, Yellow, White, Rainbow)
+   ========================================================================== */
+
+/* 1. PINK Theme */
+.phone-frame.theme-pink {
+    background: #1C0913 !important;
+    background-image: radial-gradient(circle at 50% 15%, rgba(255, 46, 147, 0.35) 0%, transparent 75%) !important;
+}
+.phone-frame.theme-pink .preview-item { background: rgba(255, 255, 255, 0.08); }
+.phone-frame.theme-pink .preview-artist { color: #FFFFFF !important; }
+.phone-frame.theme-pink .preview-time { color: #FFFFFF !important; background: rgba(255, 255, 255, 0.15); }
+.phone-frame.theme-pink .phone-footer { color: #9CA3AF !important; }
+
+/* 2. GRAY Theme (Requirement 3: Replaced Black with Gray Theme) */
+.phone-frame.theme-gray {
+    background: #2B303C !important;
+    background-image: radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.08) 0%, transparent 75%) !important;
+}
+.phone-frame.theme-gray .preview-item { background: rgba(255, 255, 255, 0.1) !important; }
+.phone-frame.theme-gray .preview-artist { color: #FFFFFF !important; }
+.phone-frame.theme-gray .preview-time { color: #FFFFFF !important; background: rgba(255, 255, 255, 0.18) !important; }
+.phone-frame.theme-gray .phone-footer { color: #D1D5DB !important; }
+
+/* 3. GREEN Theme */
+.phone-frame.theme-green {
+    background: #051A10 !important;
+    background-image: radial-gradient(circle at 50% 15%, rgba(16, 185, 129, 0.35) 0%, transparent 75%) !important;
+}
+.phone-frame.theme-green .preview-item { background: rgba(255, 255, 255, 0.08); }
+.phone-frame.theme-green .preview-artist { color: #FFFFFF !important; }
+.phone-frame.theme-green .preview-time { color: #FFFFFF !important; background: rgba(255, 255, 255, 0.15); }
+.phone-frame.theme-green .phone-footer { color: #9CA3AF !important; }
+
+/* 4. BLUE Theme */
+.phone-frame.theme-blue {
+    background: #051824 !important;
+    background-image: radial-gradient(circle at 50% 15%, rgba(6, 182, 212, 0.35) 0%, transparent 75%) !important;
+}
+.phone-frame.theme-blue .preview-item { background: rgba(255, 255, 255, 0.08); }
+.phone-frame.theme-blue .preview-artist { color: #FFFFFF !important; }
+.phone-frame.theme-blue .preview-time { color: #FFFFFF !important; background: rgba(255, 255, 255, 0.15); }
+.phone-frame.theme-blue .phone-footer { color: #9CA3AF !important; }
+
+/* 5. YELLOW Theme */
+.phone-frame.theme-yellow {
+    background: #FEFCE8 !important;
+    background-image: radial-gradient(circle at 50% 15%, rgba(254, 240, 138, 0.6) 0%, transparent 75%) !important;
+}
+.phone-frame.theme-yellow .preview-item { background: #FEF9C3 !important; border: 1px solid #FEF08A; }
+.phone-frame.theme-yellow .preview-artist { color: #111827 !important; }
+.phone-frame.theme-yellow .preview-time { color: #111827 !important; background: #FDE047 !important; }
+.phone-frame.theme-yellow .phone-footer { color: #854D0E !important; }
+
+/* 6. WHITE Theme */
+.phone-frame.theme-white {
+    background: #FFFFFF !important;
+}
+.phone-frame.theme-white .preview-item { background: #F9FAFB !important; border: 1px solid #E5E7EB; }
+.phone-frame.theme-white .preview-artist { color: #111827 !important; }
+.phone-frame.theme-white .preview-time { color: #111827 !important; background: #E5E7EB !important; }
+.phone-frame.theme-white .phone-footer { color: #6B7280 !important; }
+
+/* 7. RAINBOW Theme */
+.phone-frame.theme-rainbow {
+    background: #0F0918 !important;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(255, 46, 147, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(16, 185, 129, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.3) 0%, transparent 50%) !important;
+}
+.phone-frame.theme-rainbow .preview-item { background: rgba(255, 255, 255, 0.08); }
+.phone-frame.theme-rainbow .preview-artist { color: #FFFFFF !important; }
+.phone-frame.theme-rainbow .preview-time { color: #FFFFFF !important; background: rgba(255, 255, 255, 0.15); }
+.phone-frame.theme-rainbow .phone-footer { color: #9CA3AF !important; }
+
+.action-bar {
+    text-align: center;
+}
+
+/* Archiving Gallery */
+.status-msg {
+    background: #EFF6FF;
+    border: 1px solid #93C5FD;
+    color: #1E40AF;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.gallery-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.artist-album-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.album-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.album-artist-info h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.album-artist-info span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.album-count {
+    background: #111827;
+    color: #FFF;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+}
+
+.media-thumb {
+    width: 100%;
+    height: 130px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    background: #F3F4F6;
+    border: 1px solid var(--border-color);
+}
+
+.hidden {
+    display: none !important;
+}
